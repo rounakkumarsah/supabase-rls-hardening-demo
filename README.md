@@ -2,6 +2,8 @@
 
 A minimal, reproducible PostgreSQL / Supabase Row-Level Security (RLS) hardening pattern showing how common "authenticated-only" policies leak tenant data, how to lock them down without breaking performance, and how to prove isolation with automated SQL tests.
 
+![RLS Verification Demo](./demo.gif)
+
 ## Vulnerabilities Demonstrated (`01_vulnerable.sql`)
 1. **Authentication != Authorization:** RLS is enabled on `client_invoices`, but policies only check `auth.uid() IS NOT NULL`. Any logged-in user in **Org Alpha** can read, modify, or insert invoices belonging to **Org Beta**.
 2. **Unprotected Membership Table:** `org_members` has no RLS and broad table grants, allowing any authenticated user to enumerate tenants or insert themselves into another organization.
